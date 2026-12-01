@@ -1,6 +1,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
+import {
+  JsxEmit,
+  ModuleKind,
+  ModuleResolutionKind,
+  createProgram,
+  flattenDiagnosticMessageText,
+  getPreEmitDiagnostics,
+  type CompilerOptions,
+} from 'typescript'
 import {rolldown} from 'rolldown'
 import {BookmarkFilledIcon, PlayIcon, RepoDeletedIcon} from '@primer/octicons-react'
 
@@ -88,3 +97,59 @@ test('dynamic subpath imports are code-split into separate chunks', async () => 
   expect(entry.code).not.toContain('octicon octicon-alert')
   expect(entry.code).not.toContain('octicon octicon-repo')
 })
+
+test('emitted declarations typecheck under node16 and nodenext without resolving icons to any', () => {
+  const tempDir = fs.mkdtempSync(path.join(packageRoot, '.nodenext-test-'))
+  try {
+    const validFile = path.join(tempDir, 'valid.tsx')
+    const invalidFile = path.join(tempDir, 'invalid.tsx')
+    fs.writeFileSync(
+      validFile,
+      [
+        "import * as React from 'react'",
+        "import {AlertIcon, type IconProps} from '@primer/octicons-react'",
+        "import SubpathAlertIcon from '@primer/octicons-react/AlertIcon'",
+        'const props: IconProps = {size: 16}',
+        'export const a = <AlertIcon {...props} />',
+        'export const b = <SubpathAlertIcon size="small" />',
+      ].join('\n'),
+      'utf8',
+    )
+    fs.writeFileSync(
+      invalidFile,
+      [
+        "import * as React from 'react'",
+        "import {AlertIcon} from '@primer/octicons-react'",
+        "import SubpathAlertIcon from '@primer/octicons-react/AlertIcon'",
+        'export const badBarrel = <AlertIcon size="invalid" />',
+        'export const badSubpath = <SubpathAlertIcon size="invalid" />',
+      ].join('\n'),
+      'utf8',
+    )
+
+    for (const [moduleKind, resolution] of [
+      [ModuleKind.Node16, ModuleResolutionKind.Node16],
+      [ModuleKind.NodeNext, ModuleResolutionKind.NodeNext],
+    ] as const) {
+      const options: CompilerOptions = {
+        module: moduleKind,
+        moduleResolution: resolution,
+        jsx: JsxEmit.ReactJSX,
+        strict: true,
+        noEmit: true,
+        skipLibCheck: false,
+      }
+      const validProgram = createProgram([validFile, path.join(iconsDir, 'index.d.ts')], options)
+      const validDiagnostics = getPreEmitDiagnostics(validProgram).map(d =>
+        flattenDiagnosticMessageText(d.messageText, '\n'),
+      )
+      expect(validDiagnostics).toEqual([])
+
+      const invalidProgram = createProgram([invalidFile], options)
+      const invalidCodes = getPreEmitDiagnostics(invalidProgram).map(d => d.code)
+      expect(invalidCodes).toEqual([2322, 2322])
+    }
+  } finally {
+    fs.rmSync(tempDir, {recursive: true, force: true})
+  }
+}, 30_000)

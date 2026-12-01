@@ -164,7 +164,7 @@ export {Icon, IconProps}
   // resolve their own types.
   const typeWrites = icons.map(({name, deprecation}) => {
     const dts = `${GENERATED_HEADER}
-import {Icon} from './types'
+import {Icon} from './types.js'
 
 ${deprecation ? `/** ${deprecation} */\n` : ''}declare const ${name}: Icon
 
@@ -175,8 +175,8 @@ export default ${name}
   })
 
   const barrel = `${GENERATED_HEADER}
-export {Icon, IconProps} from './types'
-${icons.map(({name}) => `export {${name}} from './${name}'`).join('\n')}
+export {Icon, IconProps} from './types.js'
+${icons.map(({name}) => `export {${name}} from './${name}.js'`).join('\n')}
 `
 
   return Promise.all([
