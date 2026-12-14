@@ -5,6 +5,7 @@ exports[`@primer/octicons-react > should not update exports without a semver cha
   "AccessibilityIcon",
   "AccessibilityInsetIcon",
   "AgentIcon",
+  "AgenticWorkflowsIcon",
   "AiModelIcon",
   "AlertFillIcon",
   "AlertIcon",
