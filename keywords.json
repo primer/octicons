@@ -1,6 +1,5 @@
 {
   "agent": ["agents", "ai", "cloud", "cloudecode", "code"],
-  "agentic-workflows": ["workflow", "actions", "automation", "ai"],
   "ai-model": ["ai", "model", "llm", "models", "copilot"],
   "alert": ["warning", "triangle", "exclamation", "point"],
   "archive": ["box", "catalog"],
@@ -299,6 +298,7 @@
   "wall": ["firewall", "brick", "gate", "block"],
   "watch": ["wait", "hourglass", "time", "date"],
   "workflow": ["workflow", "actions"],
+  "workflow-ai": ["workflow", "actions", "automation", "ai"],
   "workflow-all": ["workflow", "actions"],
   "wrap": ["lines", "text", "paragraph", "wordwrap", "wrap", "flow"],
   "x": ["remove", "close", "delete"],
