@@ -1,6 +1,6 @@
 {
   "agent": ["agents", "ai", "cloud", "cloudecode", "code"],
-  "agentic-workflows": ["github agentic workflows", "gh-aw", "workflow", "actions", "automation", "agent", "ai"],
+  "agentic-workflows": ["workflow", "actions", "automation", "ai"],
   "ai-model": ["ai", "model", "llm", "models", "copilot"],
   "alert": ["warning", "triangle", "exclamation", "point"],
   "archive": ["box", "catalog"],
