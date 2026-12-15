@@ -1,5 +1,17 @@
 # @primer/octicons-react
 
+## 19.43.1
+
+### Patch Changes
+
+- [#1395](https://github.com/primer/octicons/pull/1395) [`3373ca66d742139a82ba6cac8e25bde287b79c15`](https://github.com/primer/octicons/commit/3373ca66d742139a82ba6cac8e25bde287b79c15) Thanks [@aloneangel45](https://github.com/aloneangel45)! - Include explicit `.js` file extensions in generated `@primer/octicons-react` declaration imports and re-exports under `dist/icons/*.d.ts` so `moduleResolution: "node16"` / `"nodenext"` resolves icon and `IconProps` types cleanly instead of falling back to `any`.
+
+## 19.43.0
+
+### Minor Changes
+
+- [#1390](https://github.com/primer/octicons/pull/1390) [`e6626e159c4ba786d512e252182b62617014c752`](https://github.com/primer/octicons/commit/e6626e159c4ba786d512e252182b62617014c752) Thanks [@kinaj](https://github.com/kinaj)! - Add the 16px and 24px `pin-fill` icons, a filled variant of `pin` for representing pinned items.
+
 ## 19.42.0
 
 ### Minor Changes
