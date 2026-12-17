@@ -1,5 +1,11 @@
 # @primer/octicons-react
 
+## 19.44.0
+
+### Minor Changes
+
+- [#1399](https://github.com/primer/octicons/pull/1399) [`71ca505672c0bb6d0cf60cd6bff3d16a671a78e6`](https://github.com/primer/octicons/commit/71ca505672c0bb6d0cf60cd6bff3d16a671a78e6) Thanks [@mnkiefer](https://github.com/mnkiefer)! - Add the 16px and 24px `workflow-ai` icon for representing AI-powered workflows.
+
 ## 19.43.1
 
 ### Patch Changes

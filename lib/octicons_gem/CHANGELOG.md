@@ -1,5 +1,12 @@
 # octicons_gem
 
+## 19.44.0
+
+### Patch Changes
+
+- Updated dependencies [[`71ca505672c0bb6d0cf60cd6bff3d16a671a78e6`](https://github.com/primer/octicons/commit/71ca505672c0bb6d0cf60cd6bff3d16a671a78e6)]:
+  - @primer/octicons@19.44.0
+
 ## 19.43.0
 
 ### Patch Changes
