@@ -53,6 +53,34 @@ describe('Icon', () => {
     expect(screen.getByRole('img', {name: 'Pull request'}).getAttribute('aria-labelledby')).toBe('icon-label')
   })
 
+  test('does not set role when aria-hidden is true and a label is present', () => {
+    const {container, rerender} = render(
+      <Icon aria-hidden="true" aria-label="Issue opened" data-testid="icon" sizes={sizes} />,
+    )
+
+    expect(screen.getByTestId('icon')).not.toHaveAttribute('role')
+    expect(screen.getByTestId('icon')).toHaveAttribute('aria-hidden', 'true')
+
+    rerender(<Icon aria-hidden={true} aria-label="Issue opened" data-testid="icon" sizes={sizes} />)
+    expect(screen.getByTestId('icon')).not.toHaveAttribute('role')
+    expect(screen.getByTestId('icon')).toHaveAttribute('aria-hidden', 'true')
+
+    rerender(
+      <>
+        <span id="symbol-label">Pull request</span>
+        <Icon aria-hidden={true} aria-labelledby="symbol-label" data-testid="icon" sizes={sizes} />
+      </>,
+    )
+    expect(container.querySelector('svg')).not.toHaveAttribute('role')
+  })
+
+  test('keeps role when aria-hidden is false and a label is present', () => {
+    render(<Icon aria-hidden={false} aria-label="Issue opened" data-testid="icon" sizes={sizes} />)
+
+    expect(screen.getByTestId('icon')).toHaveAttribute('aria-hidden', 'false')
+    expect(screen.getByTestId('icon')).toHaveAttribute('role', 'img')
+  })
+
   test('forwards attributes and refs to the svg element', () => {
     const ref = createRef<SVGSVGElement>()
 
