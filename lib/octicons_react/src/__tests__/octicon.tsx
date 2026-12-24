@@ -22,6 +22,29 @@ describe('An icon component', () => {
   it('respects `aria-hidden="true"` if a label is present', () => {
     const {container} = render(<AlertIcon aria-hidden="true" aria-label="Alert" />)
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(container.querySelector('svg')).not.toHaveAttribute('role')
+  })
+
+  it('respects `aria-hidden={true}` if a label is present', () => {
+    const {container} = render(<AlertIcon aria-hidden={true} aria-label="Alert" />)
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(container.querySelector('svg')).not.toHaveAttribute('role')
+  })
+
+  it('does not set role when aria-hidden is true and aria-labelledby is present', () => {
+    const {container} = render(
+      <>
+        <span id="alert-label">Alert</span>
+        <AlertIcon aria-hidden={true} aria-labelledby="alert-label" />
+      </>,
+    )
+    expect(container.querySelector('svg')).not.toHaveAttribute('role')
+  })
+
+  it('keeps role when aria-hidden is false and a label is present', () => {
+    const {container} = render(<AlertIcon aria-hidden={false} aria-label="Alert" />)
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'false')
+    expect(container.querySelector('svg')).toHaveAttribute('role', 'img')
   })
 
   it('has `data-component="Octicon"` attribute', () => {

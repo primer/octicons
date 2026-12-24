@@ -55,5 +55,5 @@ test('tree shaking single export', async () => {
   })
 
   const bundleSize = Buffer.byteLength(output[0].code.trim()) / 1000
-  expect(`${bundleSize}kB`).toMatchInlineSnapshot(`"6.127kB"`)
+  expect(`${bundleSize}kB`).toMatchInlineSnapshot(`"6.161kB"`)
 })

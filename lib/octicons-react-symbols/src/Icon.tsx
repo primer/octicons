@@ -45,14 +45,16 @@ const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
   const width = height * (naturalWidth / naturalHeight)
   const symbolId = sizes[naturalHeight].id
   const labelled = ariaLabel || ariaLabelledBy
-  const role = labelled ? 'img' : undefined
+  const computedAriaHidden = ariaHidden !== undefined ? ariaHidden : labelled ? undefined : 'true'
+  const isAriaHidden = computedAriaHidden === true || computedAriaHidden === 'true'
+  const role = labelled && !isAriaHidden ? 'img' : undefined
 
   return (
     <svg
       {...rest}
       ref={ref}
       data-component="Octicon"
-      aria-hidden={ariaHidden !== undefined ? ariaHidden : labelled ? undefined : 'true'}
+      aria-hidden={computedAriaHidden}
       tabIndex={tabIndex}
       focusable={tabIndex !== undefined && tabIndex >= 0 ? 'true' : 'false'}
       aria-label={ariaLabel}

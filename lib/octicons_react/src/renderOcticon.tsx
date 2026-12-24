@@ -46,7 +46,8 @@ export function renderOcticon(
   const path = svgDataByHeight[naturalHeight].path
   const labelled = ariaLabel || arialabelledby
   const computedAriaHidden = ariaHidden === undefined ? (labelled ? undefined : 'true') : ariaHidden
-  const role = labelled && computedAriaHidden !== 'true' ? 'img' : undefined
+  const isAriaHidden = computedAriaHidden === true || computedAriaHidden === 'true'
+  const role = labelled && !isAriaHidden ? 'img' : undefined
 
   return (
     <svg
